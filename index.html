@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>MyDashboard</title>
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside>
+            <div class="aside-topo">
+                <button id="menuHamburger">☰</button>
+                <h1 class="logo">
+                    MyDashboard
+                </h1>
+            </div>
+            <nav>
+                <ul class="sidebar" data-sidebar>
+                    <li><a href="#">Métricas</a></li>
+                    <li><a href="#">Produtos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Estoque</a></li>
+                    <li><a href="#">Pedidos</a></li>
+                    <li><a href="#">Vendas</a>
+                        <ul class="sub-sidebar">
+                            <li><a href="#">Carrinhos Abandonados</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Clientes</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                    <li><a href="#">Configurações</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+
+            <h2>Dashboard</h2>
+
+            <section class="metrics">
+
+                <div class="card">
+                    <h3>Total de pedidos</h3>
+                    <span id="totalPedidos">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Pendentes</h3>
+                    <span id="pendentes">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Enviados</h3>
+                    <span id="enviados">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Cancelados</h3>
+                    <span id="cancelados">0</span>
+                </div>
+
+                <div class="card grafico-container">
+                    <h3>Distribuição de pedidos</h3>
+                    <canvas id="graficoPedidos"></canvas>
+                </div>
+
+            </section>
+
+            <section class="orders">
+
+                <h3>Pedidos</h3>
+
+                <button id="novoPedido">Novo Pedido</button>
+
+                <div id="notificacao" class="hidden"></div>
+
+                <form id="formPedido" class="hidden">
+                    <label for="cliente">Cliente</label>
+                    <input type="text" id="cliente" placeholder="Ex. João Silva">
+                    <label for="produto">Produto</label>
+                    <input type="text" id="produto" placeholder="Ex. Tênis Masculino">
+                    <label for="valor">Valor</label>
+                    <input type="number" id="valor" placeholder="Ex. 150,00" step="0.01">
+
+                    <label for="statusPedido">Status</label>
+                    <select id="statusPedido">
+
+                        <option value="pendente">Pendente</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="cancelado">Cancelado</option>
+
+                    </select>
+
+                    <button type="submit">Salvar</button>
+
+                </form>
+
+                <div class="filtros">
+                    <button data-status="todos">Todos</button>
+                    <button data-status="pendente">Pendentes</button>
+                    <button data-status="enviado">Enviados</button>
+                    <button data-status="cancelado">Cancelados</button>
+                </div>
+                <div class="tabela-container">
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Produto</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaPedidos">
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

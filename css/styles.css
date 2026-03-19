@@ -1,0 +1,329 @@
+html,
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100%;
+}
+
+/* =============================
+   LAYOUT PRINCIPAL
+============================= */
+.dashboard {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-areas: "sidebar content";
+}
+
+/* =============================
+   SIDEBAR
+============================= */
+aside {
+    grid-area: sidebar;
+    background: #1f2937;
+}
+
+.aside-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.logo {
+    font-size: 1.2rem;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.sidebar {
+    padding: 24px;
+    position: sticky;
+    top: 0;
+    list-style: none;
+    align-self: start;
+    height: 100vh;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+}
+
+.sidebar li {
+    padding: 8px 16px;
+}
+
+.sub-sidebar {
+    list-style: none;
+    display: none;
+    padding: 0 0 0 16px;
+}
+
+#menuHamburger {
+    display: none;
+}
+
+/* =============================
+   CONTEÚDO PRINCIPAL
+============================= */
+.content {
+    background: #f3f4f6;
+    padding: 32px;
+    overflow: auto;
+    grid-area: content;
+}
+
+/* =============================
+   MÉTRICAS
+============================= */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.card h3 {
+    font-size: 0.85rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.card span {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+/* =============================
+   FORMULÁRIO
+============================= */
+#formPedido {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 400px;
+    margin-bottom: 24px;
+}
+
+#formPedido input,
+#formPedido select {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* =============================
+   BOTÕES
+============================= */
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+#novoPedido {
+    background: #1f2937;
+    color: white;
+    margin-bottom: 16px;
+}
+
+#formPedido button[type="submit"] {
+    background: #2563eb;
+    color: white;
+}
+
+/* =============================
+   FILTROS
+============================= */
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filtros button {
+    background: white;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+}
+
+.filtros button.ativo {
+    background: #1f2937;
+    color: white;
+    border: none;
+}
+
+/* =============================
+   GRÁFICO
+============================= */
+.grafico-container {
+    grid-column: span 4;
+    max-width: 300px;
+    margin: 0 auto;
+    height: 300px; /* ← adiciona altura fixa! */
+}
+/* =============================
+   TABELA
+============================= */
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+thead {
+    background: #1f2937;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px 16px;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+tbody tr:hover {
+    background: #e5e7eb;
+}
+
+/* =============================
+   NOTIFICAÇÃO
+============================= */
+#notificacao {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+#notificacao.sucesso {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+#notificacao.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =============================
+    STATUS
+============================== */
+
+.status-pendente {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-enviado {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-cancelado {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* =============================
+   UTILITÁRIOS
+============================= */
+.hidden {
+    display: none !important;
+}
+
+/* =============================
+   RESPONSIVIDADE — TABLET
+============================= */
+@media (max-width: 1024px) {
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =============================
+   RESPONSIVIDADE — MOBILE
+============================= */
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "sidebar"
+            "content";
+    }
+
+    aside {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo {
+        background: transparent;
+        color: white;
+        padding: 0;
+        font-size: 1rem;
+    }
+
+    .sidebar {
+        height: auto;
+        padding: 12px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+    }
+
+    aside.aberto nav {
+        display: block;
+    }
+
+    #menuHamburger {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 16px;
+        width: auto;
+        text-align: left;
+    }
+}
